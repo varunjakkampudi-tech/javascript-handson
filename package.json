@@ -8,7 +8,10 @@
     "closures": "node topics/06-closures.js",
     "prototypes": "node topics/12-prototypes-inheritance.js",
     "classes": "node topics/13-classes-oop.js",
-    "event-loop": "node topics/16-event-loop.js"
+    "event-loop": "node topics/16-event-loop.js",
+    "report-card": "node topics/39-prototype-report-card.js",
+    "inheritance-chain": "node topics/40-multilevel-inheritance-project.js",
+    "bank-system": "node topics/41-bank-system-classes.js"
   },
   "license": "MIT"
 }

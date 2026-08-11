@@ -51,3 +51,6 @@ A few topics are **browser-only** (DOM/BOM, Storage, Web Workers) — open `brow
 | 36 | `proxy-reflect.js` | Proxy traps, Reflect |
 | 37 | `symbols.js` | Symbol, well-known symbols |
 | 38 | `machine-coding.js` | flatten, Promise.all, deep clone from scratch |
+| 39 | `prototype-report-card.js` | Applied prototype pattern: student report card, validation, grading |
+| 40 | `multilevel-inheritance-project.js` | 3-level prototypal inheritance: Person → Employee → Manager |
+| 41 | `bank-system-classes.js` | Applied ES6 classes: private fields, statics, extending `Array` |
