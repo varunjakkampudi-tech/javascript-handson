@@ -1,0 +1,38 @@
+<!-- 30/31/32 — Browser-only topics: DOM & BOM, Storage, Web Workers.
+     Open this file in a browser (double-click it or use a static server) and check the console (F12). -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>JS Hands-On — Browser Topics</title></head>
+<body>
+  <h1>Open DevTools Console (F12) to see the output</h1>
+  <ul id="list"><li class="item">Item 1</li><li class="item">Item 2</li></ul>
+  <button id="focusBtn">Focus me via ref</button>
+
+  <script>
+    // ---- 30: DOM & BOM ----
+    const list = document.getElementById("list");
+    // Event delegation — ONE listener handles clicks on any current or future <li>
+    list.addEventListener("click", (e) => {
+      if (e.target.matches(".item")) console.log("Clicked item:", e.target.textContent);
+    });
+    console.log("BOM: window.location.href ->", window.location.href);
+    console.log("BOM: navigator.userAgent ->", navigator.userAgent);
+
+    // ---- 31: Storage & Cookies ----
+    localStorage.setItem("theme", "dark"); // persists after the tab closes
+    sessionStorage.setItem("draft", "unsaved text"); // cleared when the tab closes
+    console.log("localStorage theme:", localStorage.getItem("theme"));
+    console.log("sessionStorage draft:", sessionStorage.getItem("draft"));
+    document.cookie = "visited=true; max-age=3600"; // sent to the server on every request
+    console.log("document.cookie:", document.cookie);
+    console.log("SECURITY: never store auth tokens in localStorage (XSS-readable) — use HttpOnly cookies.");
+
+    // ---- 32: Web Workers ----
+    if (window.Worker) {
+      const worker = new Worker("worker.js");
+      worker.postMessage({ n: 35 });
+      worker.onmessage = (e) => console.log("Worker computed fib(35):", e.data);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# JavaScript Hands-On
+
+Runnable, topic-by-topic companion code for the [JavaScript guide](https://varunjakkampudi-tech.github.io/training/javascript.html) in the [Tech Learning Library](https://github.com/varunjakkampudi-tech/training). Every file in `topics/` is a standalone, runnable example of one topic — read the code, run it, tweak it.
+
+## Running the examples
+
+Most files run directly with Node.js:
+```bash
+node topics/06-closures.js
+```
+
+A few topics are **browser-only** (DOM/BOM, Storage, Web Workers) — open `browser.html` in a browser and check the console, or paste the file into DevTools.
+
+## Topics
+
+| # | File | Topic |
+|---|------|-------|
+| 01 | `overview.js` | What JS is, where it runs |
+| 02 | `how-js-runs.js` | Parse → compile → execute, JIT |
+| 03 | `execution-context.js` | Call stack, execution contexts |
+| 04 | `hoisting-tdz.js` | Hoisting, var/let/const, TDZ |
+| 05 | `scope-lexical.js` | Scope chain, lexical scope |
+| 06 | `closures.js` | Closures, the classic loop bug |
+| 07 | `types-coercion.js` | Primitives, coercion, truthy/falsy |
+| 08 | `objects.js` | Object literals, descriptors, iteration |
+| 09 | `arrays.js` | map/filter/reduce and friends |
+| 10 | `strings.js` | String methods, tagged templates |
+| 11 | `this-call-apply-bind.js` | `this` binding rules |
+| 12 | `prototypes-inheritance.js` | Prototype chain |
+| 13 | `classes-oop.js` | ES6 classes, private fields |
+| 14 | `callbacks-promises.js` | Callback hell → Promises |
+| 15 | `async-await.js` | async/await, parallel vs sequential |
+| 16 | `event-loop.js` | Microtasks vs macrotasks |
+| 17 | `fetch-ajax.js` | fetch, AbortController |
+| 18 | `generators-iterators.js` | function*, custom iterables |
+| 19 | `es6-features.js` | Destructuring, spread/rest, optional chaining |
+| 20 | `modules.mjs` + `modules-lib.mjs` | ES modules import/export |
+| 21 | `collections.js` | Map, Set, WeakMap, WeakSet |
+| 22 | `functional-patterns.js` | Currying, composition, memoization |
+| 23 | `debounce-throttle.js` | Rate-limiting functions |
+| 24 | `deep-shallow-copy.js` | Copying objects correctly |
+| 25 | `polyfills.js` | Implementing map/bind/Promise.all yourself |
+| 26 | `regex.js` | Regular expressions |
+| 27 | `error-handling.js` | try/catch/finally, custom errors |
+| 28 | `json-serialization.js` | JSON.stringify/parse, replacer/reviver |
+| 29 | `garbage-collection-memory.js` | Memory leak patterns & fixes |
+| 30–32 | `browser.html` + `worker.js` | DOM/BOM, Storage/Cookies, Web Workers (browser-only) |
+| 33 | `v8-internals.js` | Hidden classes, inline caching |
+| 34 | `advanced-async-patterns.js` | Retry, concurrency limiter |
+| 35 | `object-descriptors.js` | defineProperty, getters/setters |
+| 36 | `proxy-reflect.js` | Proxy traps, Reflect |
+| 37 | `symbols.js` | Symbol, well-known symbols |
+| 38 | `machine-coding.js` | flatten, Promise.all, deep clone from scratch |

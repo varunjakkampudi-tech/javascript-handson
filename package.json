@@ -1,0 +1,14 @@
+{
+  "name": "javascript-handson",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable, topic-by-topic JavaScript hands-on examples companion to the Tech Learning Library.",
+  "type": "commonjs",
+  "scripts": {
+    "closures": "node topics/06-closures.js",
+    "prototypes": "node topics/12-prototypes-inheritance.js",
+    "classes": "node topics/13-classes-oop.js",
+    "event-loop": "node topics/16-event-loop.js"
+  },
+  "license": "MIT"
+}
