@@ -2,14 +2,18 @@
 
 Runnable, topic-by-topic companion code for the [JavaScript guide](https://varunjakkampudi-tech.github.io/training/javascript.html) in the [Tech Learning Library](https://github.com/varunjakkampudi-tech/training). Every file in `topics/` is a standalone, runnable example of one topic — read the code, run it, tweak it.
 
-## Running the examples
+## Quick start
 
-Most files run directly with Node.js:
-```bash
+Use a current Node.js LTS release. These examples have no dependencies to install.
+
+```sh
 node topics/06-closures.js
+npm run event-loop
 ```
 
-A few topics are **browser-only** (DOM/BOM, Storage, Web Workers) — open `browser.html` in a browser and check the console, or paste the file into DevTools.
+The closures example starts with `Hi, Aria` and prints `Counter value: 3`. Change the counter inputs, predict the result, and rerun the example. The [package scripts](package.json) also cover prototypes, classes, and the small applied exercises at the end of the list.
+
+Browser APIs do not run in Node. The repository ships [the worker script](topics/worker.js), but no browser harness; use the linked JavaScript guide for the surrounding browser exercises. These are standalone examples, not an automated test suite.
 
 ## Topics
 
@@ -44,7 +48,7 @@ A few topics are **browser-only** (DOM/BOM, Storage, Web Workers) — open `brow
 | 27 | `error-handling.js` | try/catch/finally, custom errors |
 | 28 | `json-serialization.js` | JSON.stringify/parse, replacer/reviver |
 | 29 | `garbage-collection-memory.js` | Memory leak patterns & fixes |
-| 30–32 | `browser.html` + `worker.js` | DOM/BOM, Storage/Cookies, Web Workers (browser-only) |
+| 30–32 | [`worker.js`](topics/worker.js) | Browser topics; use the guide for DOM and storage setup |
 | 33 | `v8-internals.js` | Hidden classes, inline caching |
 | 34 | `advanced-async-patterns.js` | Retry, concurrency limiter |
 | 35 | `object-descriptors.js` | defineProperty, getters/setters |
