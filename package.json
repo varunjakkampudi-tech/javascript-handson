@@ -5,6 +5,7 @@
   "description": "Runnable, topic-by-topic JavaScript hands-on examples companion to the Tech Learning Library.",
   "type": "commonjs",
   "scripts": {
+    "test": "node --test",
     "closures": "node topics/06-closures.js",
     "prototypes": "node topics/12-prototypes-inheritance.js",
     "classes": "node topics/13-classes-oop.js",

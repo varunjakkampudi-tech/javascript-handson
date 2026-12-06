@@ -13,7 +13,14 @@ npm run event-loop
 
 The closures example starts with `Hi, Aria` and prints `Counter value: 3`. Change the counter inputs, predict the result, and rerun the example. The [package scripts](package.json) also cover prototypes, classes, and the small applied exercises at the end of the list.
 
-Browser APIs do not run in Node. The repository ships [the worker script](topics/worker.js), but no browser harness; use the linked JavaScript guide for the surrounding browser exercises. These are standalone examples, not an automated test suite.
+Browser APIs do not run in Node. The repository ships [the worker script](topics/worker.js), but no browser harness; use the linked JavaScript guide for the surrounding browser exercises. The applied bank-system example also has boundary tests using Node's built-in test runner:
+
+```sh
+npm test
+npm run bank-system
+```
+
+The CI workflow runs both commands on pull requests and pushes to `master`.
 
 ## Topics
 
