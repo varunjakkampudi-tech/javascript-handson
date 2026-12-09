@@ -1,30 +1,35 @@
-// 17 — Fetch & AJAX: timeouts via AbortController.
-// Run: node --experimental-fetch topics/17-fetch-ajax.js  (Node 18+ has fetch built in)
+// 17 - Fetch & AJAX: timeouts via AbortController.
+// Run: node topics/17-fetch-ajax.js (requires a Node version with built-in fetch)
 
 async function fetchWithTimeout(url, ms) {
-  const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(), ms);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(id);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`); // fetch only rejects on network failure!
-    return await res.json();
-  } catch (e) {
-    clearTimeout(id);
-    if (e.name === "AbortError") throw new Error("Request timed out");
-    throw e;
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // Fetch resolves when headers arrive; the deadline still covers reading the body.
+    return await response.json();
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("Request timed out");
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-(async () => {
+async function main() {
   try {
     const data = await fetchWithTimeout("https://jsonplaceholder.typicode.com/todos/1", 5000);
     console.log("Fetched:", data);
-  } catch (e) {
-    console.log("Fetch failed (expected if offline):", e.message);
+  } catch (error) {
+    console.log("Fetch failed (expected if offline):", error.message);
   }
-})();
+  console.log("Remember: always check response.ok, fetch() does not throw on HTTP errors.");
+}
 
-// Key lesson (no network needed): fetch() only rejects on network errors.
-// A 404/500 still RESOLVES — you must check `res.ok` yourself.
-console.log("Remember: always check `res.ok`, fetch() does not throw on HTTP errors.");
+if (require.main === module) {
+  void main();
+}
+
+module.exports = { fetchWithTimeout };
