@@ -20,7 +20,12 @@ npm test
 npm run bank-system
 ```
 
-The CI workflow runs both commands on pull requests and pushes to `master`.
+The CI workflow runs both commands plus the standalone advanced async lesson
+on Node.js 22 and 24. Run `node topics/34-advanced-async-patterns.js` locally
+to see retry, concurrency limits and cancellation. The cancellation example
+uses [Node's promise timer](https://nodejs.org/api/timers.html#timerspromisessettimeoutdelay-value-options):
+an aborted wait rejects with `AbortError`, and the original signal reason
+is available as `signal.reason`.
 
 ## Topics
 
@@ -57,7 +62,7 @@ The CI workflow runs both commands on pull requests and pushes to `master`.
 | 29 | `garbage-collection-memory.js` | Memory leak patterns & fixes |
 | 30–32 | [`worker.js`](topics/worker.js) | Browser topics; use the guide for DOM and storage setup |
 | 33 | `v8-internals.js` | Hidden classes, inline caching |
-| 34 | `advanced-async-patterns.js` | Retry, concurrency limiter |
+| 34 | `advanced-async-patterns.js` | Retry, concurrency limits, cancellation |
 | 35 | `object-descriptors.js` | defineProperty, getters/setters |
 | 36 | `proxy-reflect.js` | Proxy traps, Reflect |
 | 37 | `symbols.js` | Symbol, well-known symbols |

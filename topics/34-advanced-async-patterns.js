@@ -1,6 +1,8 @@
 // 34 — Advanced Async Patterns: retry with backoff, concurrency limiter, cancellation.
 // Run: node topics/34-advanced-async-patterns.js
 
+const { setTimeout: wait } = require("node:timers/promises");
+
 async function retry(fn, tries = 3, delay = 100) {
   for (let i = 0; i < tries; i++) {
     try { return await fn(); }
@@ -11,14 +13,6 @@ async function retry(fn, tries = 3, delay = 100) {
     }
   }
 }
-
-let attempts = 0;
-async function flaky() {
-  attempts++;
-  if (attempts < 3) throw new Error("simulated flaky failure");
-  return "success on attempt " + attempts;
-}
-retry(flaky).then(r => console.log("retry result:", r));
 
 // Concurrency-limited map: run `limit` workers at a time instead of all-at-once.
 async function mapLimit(items, limit, worker) {
@@ -32,16 +26,30 @@ async function mapLimit(items, limit, worker) {
   await Promise.all(Array.from({ length: limit }, run));
   return results;
 }
-async function slowDouble(n) { await new Promise(r => setTimeout(r, 20)); return n * 2; }
-mapLimit([1, 2, 3, 4, 5, 6], 2, slowDouble).then(r => console.log("mapLimit (2 at a time):", r));
 
-// Cancellation with AbortController for a long-running task
-const ctrl = new AbortController();
+// The promise timer handles pre-abort, active cancellation and listener cleanup.
 function cancellableWait(ms, signal) {
-  return new Promise((resolve, reject) => {
-    const id = setTimeout(resolve, ms);
-    signal.addEventListener("abort", () => { clearTimeout(id); reject(new Error("cancelled")); });
-  });
+  return wait(ms, undefined, { signal });
 }
-cancellableWait(200, ctrl.signal).catch(e => console.log("cancellation demo:", e.message));
-setTimeout(() => ctrl.abort(), 20);
+
+if (require.main === module) {
+  let attempts = 0;
+  async function flaky() {
+    attempts++;
+    if (attempts < 3) throw new Error("simulated flaky failure");
+    return "success on attempt " + attempts;
+  }
+  retry(flaky).then(r => console.log("retry result:", r));
+
+  async function slowDouble(n) { await new Promise(r => setTimeout(r, 20)); return n * 2; }
+  mapLimit([1, 2, 3, 4, 5, 6], 2, slowDouble).then(r => console.log("mapLimit (2 at a time):", r));
+
+  const ctrl = new AbortController();
+  cancellableWait(200, ctrl.signal).catch(error => {
+    if (error.name !== "AbortError") throw error;
+    console.log("cancellation demo:", ctrl.signal.reason.message);
+  });
+  setTimeout(() => ctrl.abort(new Error("cancelled")), 20);
+}
+
+module.exports = { cancellableWait };
