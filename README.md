@@ -53,7 +53,7 @@ is available as `signal.reason`.
 | 20 | `modules.mjs` + `modules-lib.mjs` | ES modules import/export |
 | 21 | `collections.js` | Map, Set, WeakMap, WeakSet |
 | 22 | `functional-patterns.js` | Currying, composition, memoization |
-| 23 | `debounce-throttle.js` | Rate-limiting functions |
+| 23 | `debounce-throttle.js` | Trailing debounce and leading-only throttle; preserves method receivers |
 | 24 | `deep-shallow-copy.js` | Copying objects correctly |
 | 25 | `polyfills.js` | Implementing map/bind/Promise.all yourself |
 | 26 | `regex.js` | Regular expressions |
