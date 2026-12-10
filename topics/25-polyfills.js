@@ -1,7 +1,7 @@
 // 25 — Polyfills: re-implementing built-ins yourself (common interview task).
 // Run: node topics/25-polyfills.js
 
-// Educational subset: ordinary Promise only (no constructor-subclass support).
+// Educational subset: ordinary Promise with native static methods only (no subclass support).
 function myPromiseAll(values) {
   return new Promise((resolve, reject) => {
     const results = [];
@@ -11,7 +11,10 @@ function myPromiseAll(values) {
     for (const value of values) {
       const position = index++;
       remaining++;
+      let alreadyCalled = false;
       Promise.resolve(value).then(result => {
+        if (alreadyCalled) return;
+        alreadyCalled = true;
         results[position] = result;
         if (--remaining === 0) resolve(results);
       }, reject);

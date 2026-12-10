@@ -29,3 +29,13 @@ test("importing the lesson does not install prototype helpers", () => {
   assert.equal(Object.hasOwn(Array.prototype, "myFilter"), false);
   assert.equal(Object.hasOwn(Function.prototype, "myBind"), false);
 });
+
+test("matches native Promise.all when an input's own then fulfills twice", async () => {
+  const input = Promise.resolve("unused");
+  input.then = fulfill => {
+    fulfill("first");
+    fulfill("duplicate");
+  };
+  const inputs = [input, Promise.resolve("tail")];
+  assert.deepEqual(await myPromiseAll(inputs), await Promise.all(inputs));
+});
