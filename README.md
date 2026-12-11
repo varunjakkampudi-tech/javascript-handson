@@ -93,7 +93,7 @@ reason. Hosted CI does not exercise the browser lesson.
 | 22 | [`22-functional-patterns.js`](topics/22-functional-patterns.js) | Currying, composition, memoization |
 | 23 | [`23-debounce-throttle.js`](topics/23-debounce-throttle.js) | Trailing debounce and leading-only throttle; preserves method receivers |
 | 24 | [`24-deep-shallow-copy.js`](topics/24-deep-shallow-copy.js) | Copying objects correctly |
-| 25 | [`25-polyfills.js`](topics/25-polyfills.js) | Implementing map/bind/Promise.all yourself |
+| 25 | [`25-polyfills.js`](topics/25-polyfills.js) | Array holes in map and filter, partial application and Promise.all |
 | 26 | [`26-regex.js`](topics/26-regex.js) | Regular expressions |
 | 27 | [`27-error-handling.js`](topics/27-error-handling.js) | try/catch/finally, custom errors |
 | 28 | [`28-json-serialization.js`](topics/28-json-serialization.js) | JSON.stringify/parse, replacer/reviver |
