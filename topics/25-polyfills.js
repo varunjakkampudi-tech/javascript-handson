@@ -24,30 +24,48 @@ function myPromiseAll(values) {
   });
 }
 
-if (require.main === module) {
-  Array.prototype.myMap = function (cb) {
-    const out = [];
-    for (let i = 0; i < this.length; i++) out.push(cb(this[i], i, this));
-    return out;
-  };
-  console.log("myMap:", [1, 2, 3].myMap(n => n * 2));
+// Educational subset for ordinary arrays: no array-like receivers or species.
+function mapArray(values, callback, thisArg) {
+  if (!Array.isArray(values) || typeof callback !== "function") {
+    throw new TypeError("Expected an array and a callback");
+  }
+  const length = values.length;
+  const out = new Array(length);
+  for (let index = 0; index < length; index++) {
+    if (index in values) out[index] = Reflect.apply(callback, thisArg, [values[index], index, values]);
+  }
+  return out;
+}
 
-  Function.prototype.myBind = function (ctx, ...preArgs) {
-    const fn = this;
-    return (...args) => fn.apply(ctx, [...preArgs, ...args]);
-  };
+function filterArray(values, callback, thisArg) {
+  if (!Array.isArray(values) || typeof callback !== "function") {
+    throw new TypeError("Expected an array and a callback");
+  }
+  const length = values.length;
+  const out = [];
+  for (let index = 0; index < length; index++) {
+    if (!(index in values)) continue;
+    const value = values[index];
+    if (Reflect.apply(callback, thisArg, [value, index, values])) out.push(value);
+  }
+  return out;
+}
+
+if (require.main === module) {
+  const sparse = [, 2, 3];
+  console.log("map preserves the empty slot:", mapArray(sparse, n => n * 2));
+
+  // Partial application only; native bind also supports constructor calls.
+  function bindCall(fn, receiver, ...preArgs) {
+    return (...args) => Reflect.apply(fn, receiver, [...preArgs, ...args]);
+  }
   function greet(greeting) { return `${greeting}, ${this.name}`; }
-  const bound = greet.myBind({ name: "Aria" });
-  console.log("myBind:", bound("Hi"));
+  const bound = bindCall(greet, { name: "Aria" });
+  console.log("bindCall:", bound("Hi"));
 
   myPromiseAll([Promise.resolve(1), Promise.resolve(2), 3]).then((r) => console.log("myPromiseAll:", r));
 
-  Array.prototype.myFilter = function (predicate) {
-    const out = [];
-    for (const item of this) if (predicate(item)) out.push(item);
-    return out;
-  };
-  console.log("myFilter:", [1, 2, 3, 4].myFilter(n => n % 2 === 0));
+  console.log("filter skips the empty slot and packs matches:", filterArray(sparse, n => n % 2 === 0));
 }
 
-module.exports = { myPromiseAll };
+module.exports = { myPromiseAll, mapArray, filterArray };
