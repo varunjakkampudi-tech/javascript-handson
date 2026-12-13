@@ -63,7 +63,11 @@ The tests cover cancellation, fetch timeouts, Promise aggregation, rate limiting
 and bank-system boundaries. The async lesson demonstrates retry, bounded
 concurrency and cancellation using [Node's promise timer](https://nodejs.org/api/timers.html#timerspromisessettimeoutdelay-value-options);
 an aborted wait rejects with `AbortError`, while `signal.reason` holds the supplied
-reason. Hosted CI does not exercise the browser lesson.
+reason. `mapLimit` rejects invalid limits, starts no more workers than the input
+needs, and returns results in input order even if work finishes out of order.
+A worker failure rejects the returned promise but does not cancel other
+worker loops; cancellation requires a separate design. Hosted CI does not
+exercise the browser lesson.
 
 ## Topics
 
