@@ -14,16 +14,20 @@ async function retry(fn, tries = 3, delay = 100) {
   }
 }
 
-// Concurrency-limited map: run `limit` workers at a time instead of all-at-once.
+// At most `limit` worker calls run concurrently; results retain input order.
 async function mapLimit(items, limit, worker) {
-  const results = []; let i = 0;
+  if (!Number.isSafeInteger(limit) || limit < 1) {
+    throw new RangeError("limit must be a positive safe integer");
+  }
+  const results = [];
+  let i = 0;
   async function run() {
     while (i < items.length) {
       const idx = i++;
       results[idx] = await worker(items[idx]);
     }
   }
-  await Promise.all(Array.from({ length: limit }, run));
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, run));
   return results;
 }
 
@@ -52,4 +56,4 @@ if (require.main === module) {
   setTimeout(() => ctrl.abort(new Error("cancelled")), 20);
 }
 
-module.exports = { cancellableWait };
+module.exports = { cancellableWait, mapLimit };
