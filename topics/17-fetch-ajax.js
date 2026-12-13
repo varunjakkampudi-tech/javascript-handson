@@ -7,7 +7,11 @@ async function fetchWithTimeout(url, ms) {
 
   try {
     const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      // Stop reading an unwanted body while preserving the known HTTP status.
+      controller.abort();
+      throw new Error(`HTTP ${response.status}`);
+    }
     // Fetch resolves when headers arrive; the deadline still covers reading the body.
     return await response.json();
   } catch (error) {

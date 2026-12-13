@@ -54,3 +54,24 @@ test("keeps the deadline active after headers arrive", async (t) => {
   await assert.rejects(fetchWithTimeout(url, 1000), { message: "Request timed out" });
   assert.equal(receivedHeaders, true, "the timeout must occur during the response body");
 });
+
+test("releases a rejected response without waiting for the server to finish its body", async (t) => {
+  let markClosed;
+  const closed = new Promise((resolve) => { markClosed = resolve; });
+  const url = await serve(t, (_request, response) => {
+    response.once("close", markClosed);
+    response.writeHead(503, { "Content-Type": "application/json" });
+    response.write('{"error":');
+    // The server leaves this body open; the client must release it on rejection.
+  });
+
+  await assert.rejects(fetchWithTimeout(url, 2000), { message: "HTTP 503" });
+  let guard;
+  try {
+    await Promise.race([closed, new Promise((_, reject) => {
+      guard = setTimeout(() => reject(new Error("rejected response body remained open")), 1500);
+    })]);
+  } finally {
+    clearTimeout(guard);
+  }
+});

@@ -89,7 +89,7 @@ exercise the browser lesson.
 | 14 | [`14-callbacks-promises.js`](topics/14-callbacks-promises.js) | Callback hell → Promises |
 | 15 | [`15-async-await.js`](topics/15-async-await.js) | async/await, parallel vs sequential |
 | 16 | [`16-event-loop.js`](topics/16-event-loop.js) | Microtasks vs macrotasks |
-| 17 | [`17-fetch-ajax.js`](topics/17-fetch-ajax.js) | fetch, AbortController |
+| 17 | [`17-fetch-ajax.js`](topics/17-fetch-ajax.js) | fetch, body deadlines, [canceling unused response bodies](https://github.com/nodejs/undici#garbage-collection) |
 | 18 | [`18-generators-iterators.js`](topics/18-generators-iterators.js) | function*, custom iterables |
 | 19 | [`19-es6-features.js`](topics/19-es6-features.js) | Destructuring, spread/rest, optional chaining |
 | 20 | [`20-modules.mjs`](topics/20-modules.mjs) + [`20-modules-lib.mjs`](topics/20-modules-lib.mjs) | ES modules import/export |
