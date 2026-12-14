@@ -3,7 +3,11 @@
 
 const { setTimeout: wait } = require("node:timers/promises");
 
+// tries is the total attempt budget, including the initial call.
 async function retry(fn, tries = 3, delay = 100) {
+  if (!Number.isSafeInteger(tries) || tries < 1) {
+    throw new RangeError("tries must be a positive safe integer");
+  }
   for (let i = 0; i < tries; i++) {
     try { return await fn(); }
     catch (e) {
@@ -56,4 +60,4 @@ if (require.main === module) {
   setTimeout(() => ctrl.abort(new Error("cancelled")), 20);
 }
 
-module.exports = { cancellableWait, mapLimit };
+module.exports = { cancellableWait, mapLimit, retry };
