@@ -100,7 +100,7 @@ exercise the browser lesson.
 | 25 | [`25-polyfills.js`](topics/25-polyfills.js) | Array holes in map and filter, partial application and Promise.all |
 | 26 | [`26-regex.js`](topics/26-regex.js) | Regular expressions |
 | 27 | [`27-error-handling.js`](topics/27-error-handling.js) | try/catch/finally, custom errors |
-| 28 | [`28-json-serialization.js`](topics/28-json-serialization.js) | JSON.stringify/parse, replacer/reviver |
+| 28 | [`28-json-serialization.js`](topics/28-json-serialization.js) | JSON.stringify/parse, replacer, field-specific Date decoding |
 | 29 | [`29-garbage-collection-memory.js`](topics/29-garbage-collection-memory.js) | Memory leak patterns & fixes |
 | 30–32 | [`browser.html`](topics/browser.html) + [`worker.js`](topics/worker.js) | DOM and browser APIs, web storage and cookies, dedicated workers |
 | 33 | [`33-v8-internals.js`](topics/33-v8-internals.js) | Hidden classes, inline caching |
